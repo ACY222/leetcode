@@ -6,20 +6,26 @@ impl Solution {
         let mut occurred = vec![false; n];
 
         let mut error_num1 = 0;
+        let mut i = 0;
 
-        for num in nums {
-            let num = num as usize;
+        while i < n {
+            let num = nums[i] as usize;
+            sum -= num;
             if occurred[num - 1] == false {
                 occurred[num - 1] = true;
             } else {
-                error_num1 = num as i32;
+                error_num1 = nums[i];
             }
 
-            sum -= num;
+            i += 1;
+        }
+
+        while i < n {
+            sum -= nums[i] as usize;
+            i += 1;
         }
 
         vec![error_num1, error_num1 + sum as i32]
-
     }
 }
 // @leet end
