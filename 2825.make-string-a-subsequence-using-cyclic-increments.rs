@@ -1,8 +1,8 @@
 // @leet start
 impl Solution {
     pub fn can_make_subsequence(str1: String, str2: String) -> bool {
-        let bytes1 = Vec::from(str1);
-        let bytes2 = Vec::from(str2);
+        let bytes1 = str1.into_bytes();
+        let bytes2 = str2.into_bytes();
 
         let mut i = 0;
         let mut j = 0;
@@ -17,7 +17,6 @@ impl Solution {
         }
 
         j == bytes2.len()
-
     }
 }
 // @leet end
