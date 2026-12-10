@@ -7,9 +7,11 @@ impl Solution {
             let idx = idx;
 
             let dist = if idx < curr_idx {
-                (curr_idx - idx).min(26 - (curr_idx - idx))
+                let diff = curr_idx - idx;
+                (diff).min(26 - diff)
             } else {
-                (idx - curr_idx).min(26 - (idx - curr_idx))
+                let diff = idx - curr_idx;
+                (diff).min(26 - diff)
             };
             curr_idx = idx;
             sec += dist as i32;
