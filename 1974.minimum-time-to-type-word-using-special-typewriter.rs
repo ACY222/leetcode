@@ -6,13 +6,12 @@ impl Solution {
         for idx in word.bytes() {
             let idx = idx;
 
-            let dist = if idx < curr_idx {
-                let diff = curr_idx - idx;
-                (diff).min(26 - diff)
+            let diff = if idx < curr_idx {
+                curr_idx - idx
             } else {
-                let diff = idx - curr_idx;
-                (diff).min(26 - diff)
+                idx - curr_idx
             };
+            let dist = (diff).min(26 - diff);
             curr_idx = idx;
             sec += dist as i32;
         }
