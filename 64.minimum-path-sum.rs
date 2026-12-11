@@ -5,19 +5,14 @@ impl Solution {
         let m = dp.len();
         let n = dp[0].len();
 
-        for sum in 1..=(m + n - 2) {
-            if sum < n {
-                dp[0][sum] += dp[0][sum - 1];
-            }
-            if sum < m {
-                dp[sum][0] += dp[sum - 1][0];
-            }
-            for i in 1..m.min(sum) {
-                let j = sum - i;
+        for row in 1..m {
+            dp[row][0] += dp[row - 1][0];
+        }
 
-                if j < n {
-                    dp[i][j] += i32::min(dp[i - 1][j], dp[i][j - 1]);
-                }
+        for col in 1..n {
+            dp[0][col] += dp[0][col - 1];
+            for row in 1..m {
+                dp[row][col] += i32::min(dp[row - 1][col], dp[row][col - 1]);
             }
         }
 
