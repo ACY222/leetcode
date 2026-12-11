@@ -5,13 +5,13 @@ impl Solution {
         let m = dp.len();
         let n = dp[0].len();
 
-        for row in 1..m {
-            dp[row][0] += dp[row - 1][0];
-        }
-
         for col in 1..n {
             dp[0][col] += dp[0][col - 1];
-            for row in 1..m {
+        }
+        for row in 1..m {
+            // the first column
+            dp[row][0] += dp[row - 1][0];
+            for col in 1..n {
                 dp[row][col] += i32::min(dp[row - 1][col], dp[row][col - 1]);
             }
         }
